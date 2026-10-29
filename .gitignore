@@ -173,3 +173,11 @@ $RECYCLE.BIN/
 .env*
 !.env.example
 secrets.*
+
+# =============================================================================
+# Forma ReTrace local evidence, dependency cache and deployment state
+# =============================================================================
+data/
+.npm-cache/
+coverage/
+.vercel/

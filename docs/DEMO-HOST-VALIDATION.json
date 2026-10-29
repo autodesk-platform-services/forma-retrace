@@ -1,0 +1,33 @@
+{
+  "url": "https://forma-retrace.vercel.app",
+  "verified_at": "2026-10-29T16:55:42.884Z",
+  "source_commit": "c09570b2de2e85683ffe374894b88d0d36bba642",
+  "deployment_status": "success",
+  "tests": {
+    "total": 157,
+    "passed": 157,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": "passed",
+  "bootstrap_status": 200,
+  "mode": "fixture",
+  "read_only": true,
+  "fixture_status": 200,
+  "decision_queue_status": 200,
+  "queue_count": 4,
+  "filtered_queue_status": 200,
+  "filter_policy_preserved": true,
+  "media_status": 200,
+  "media_type": "image/png",
+  "packet_status": 200,
+  "packet_id": "packet-9d0865e3-85bf-459b-a204-2d19773b341a",
+  "packet_sha256": "e6a5c6b983c5675a726fa47393dbeb98249da2101610d9d629823a84868545ee",
+  "historical_packet_unchanged": true,
+  "mutation_status": 405,
+  "private_workspace_status": 409,
+  "authentication_status": 403,
+  "unknown_filter_status": 400,
+  "browser_verified": true,
+  "screenshot": "images/public-demo-restored.png"
+}

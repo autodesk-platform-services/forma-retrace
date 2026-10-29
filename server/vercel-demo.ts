@@ -5,9 +5,10 @@ import { join } from 'node:path';
 import { createApp, loadConfig } from './index.ts';
 import { setupDemo } from '../scripts/demo-setup.ts';
 
-const primaryOrigin = 'https://forma-recap.vercel.app';
+const primaryOrigin = 'https://forma-retrace.vercel.app';
+const legacyOrigin = 'https://forma-recap.vercel.app';
 export function publicDemoOrigins(env: NodeJS.ProcessEnv = process.env) {
-  const origins = new Set([primaryOrigin]);
+  const origins = new Set([primaryOrigin, legacyOrigin]);
   if (env.VERCEL === '1') for (const name of ['VERCEL_URL','VERCEL_PROJECT_PRODUCTION_URL']) {
     const host=env[name];
     if (host && /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i.test(host)) origins.add(`https://${host.toLowerCase()}`);
@@ -24,6 +25,9 @@ function routeRequest(req: IncomingMessage) {
     const route=markers[0];
     if ((url.pathname!=='/api/index' && url.pathname!==route) || !/^\/(?:api|auth)\/[a-zA-Z0-9_./%~-]+$/.test(route) || route.includes('//') || route.split('/').includes('..') || new URL(route,primaryOrigin).pathname!==route) throw Object.assign(new Error('Invalid internal demo route marker.'),{status:400});
     url.searchParams.delete('__forma_route');
+    // Vercel also forwards the named :path* capture as routing metadata.
+    // It must never become a domain filter or override the validated route.
+    url.searchParams.delete('path');
     return `${route}${url.searchParams.size?`?${url.searchParams}`:''}`;
   }
   return `${url.pathname}${url.search}`;

@@ -15,7 +15,7 @@ Local synthetic and imported-photograph workspaces remain separate. APS integrat
 
 ## Usage
 
-Use the reproducible local demonstration below for editable workflows. The source repository lists a [hosted preview](https://forma-retrace.vercel.app), but its API returned `403: Invalid public demo host` during the October 29, 2026 migration check. That preview requires its Vercel host configuration to be corrected and verified. It is not a validated deployment of this APS repository. The included public adapter is designed for a synthetic **read-only** snapshot, with visitor photograph uploads, review edits, APS sign-in and external submissions disabled.
+The [public synthetic demonstration](https://forma-retrace.vercel.app) presents a saved, **read-only** example. The renamed host and decision-queue routing were corrected and verified on October 29, 2026; [the deployment checks](docs/DEMO-HOST-VALIDATION.json) record successful bootstrap, queue, media and fixed-packet reads with write/private-workspace guards preserved. Visitor photograph uploads, review edits, APS sign-in and external submissions are disabled. Use the reproducible local demonstration below for editable workflows. The hosted demo remains connected to the source demonstration repository; importing this APS repository does not create a separate Vercel deployment.
 
 For a complete saved example, follow [the acceptance walkthrough](docs/ACCEPTANCE-WALKTHROUGH.md) and [the broader workflow walkthrough](docs/development/BROADER-STATUS.md). The main sequence is:
 

@@ -11,6 +11,8 @@ The sample includes a weekly decision queue, BIM-optional scope dossiers, indivi
 
 Local synthetic and imported-photograph workspaces remain separate. APS integration currently supports server-side authentication and read-only project discovery. Model viewing, verified 3D registration and external Issue/RFI/Asset writes require separate access and integration validation. Visible installation is distinct from inspection acceptance, contractual completion and payment approval; unknown quantities remain unknown.
 
+A proposed [Model Data & Metrics workstream](docs/model-data-metrics/README.md) assesses native Autodesk coverage and the remaining development for reusable For-Record/As-Built metadata, classifications and quantities across authorized projects. It includes a [phased implementation plan](docs/model-data-metrics/IMPLEMENTATION-PLAN.md); these proposed model-data capabilities are not implemented by the current evidence-review demo.
+
 ![Forma ReTrace evidence workspace](thumbnail.png)
 
 ## Usage

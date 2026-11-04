@@ -9,9 +9,9 @@ Forma ReTrace is a human-reviewed construction evidence sample built with React,
 
 The sample includes a weekly decision queue, BIM-optional scope dossiers, individual element findings and annotations, planned field capture assignments, a persistent device capture queue, manual quantity reconciliation, local Issue/RFI drafts, lookahead and handover checklists, and fixed HTML/JSON evidence packets. A bounded research workbench records experimental proposals and reviewer corrections; it does not include a production object detector or validated automatic measurement.
 
-Local synthetic and imported-photograph workspaces remain separate. APS integration currently supports server-side authentication and read-only project discovery. Model viewing, verified 3D registration and external Issue/RFI/Asset writes require separate access and integration validation. Visible installation is distinct from inspection acceptance, contractual completion and payment approval; unknown quantities remain unknown.
+Local synthetic and imported-photograph workspaces remain separate. APS integration supports server-side authentication, authorized project/folder/file/version browsing and read-only 3D-viewable property extraction into a private model-data library. Embedded model viewing, verified 3D registration and external Issue/RFI/Asset writes require separate access and integration validation. Visible installation is distinct from inspection acceptance, contractual completion and payment approval; unknown quantities remain unknown.
 
-A proposed [Model Data & Metrics workstream](docs/model-data-metrics/README.md) assesses native Autodesk coverage and the remaining development for reusable For-Record/As-Built metadata, classifications and quantities across authorized projects. It includes a [phased implementation plan](docs/model-data-metrics/IMPLEMENTATION-PLAN.md); these proposed model-data capabilities are not implemented by the current evidence-review demo.
+The new **Model Data & Metrics** workspace imports versioned property extracts, normalizes typed attributes and units, applies versioned classification and quantity rules, reviews data-quality exceptions, groups source rooms and exports fixed CSV/JSON/HTML datasets. It includes a populated synthetic example and a separate editable local library. See the [implemented features and walkthrough](docs/model-data-metrics/IMPLEMENTED.md), [import contract](docs/model-data-metrics/DATA-CONTRACT.md) and [remaining production requirements](docs/model-data-metrics/IMPLEMENTATION-PLAN.md).
 
 ![Forma ReTrace evidence workspace](thumbnail.png)
 
@@ -26,6 +26,7 @@ For a complete saved example, follow [the acceptance walkthrough](docs/ACCEPTANC
 3. Request a better viewpoint, assign an owner and deadline, and link subsequent evidence. Evidence delivery leaves reassessment pending; a reviewer records the subsequent finding without replacing the original capture or model references.
 4. Reconcile trade-reported information, reviewed visual support, unresolved scope, inspections and manual approvals separately. Quantities require units, scope, period, source and measurement basis. Comparisons occur only for compatible quantities; review coverage is not percent complete.
 5. Prepare an editable local Issue/RFI draft, inspect the **Review log**, and create a fixed evidence packet. Later corrections append history and do not alter earlier snapshots.
+6. Open **Model Data & Metrics** for the separate source-model workflow: inspect normalized equipment attributes, independent classification quantities, candidate room relationships and fixed dataset exports. Its model-derived quantities never become field-installed quantities.
 
 The synthetic workspace only accepts the bundled, clearly labeled test image. Import authorized JPEG, PNG or WebP photographs into the separate **Local photographs** workspace. Capture dates support unknown, date-only and timezone-bearing timestamp precision; upload time is recorded independently. Originals and annotation data are stored separately. A manual plan pin or model association is not verified 3D registration.
 
@@ -83,7 +84,7 @@ Stop the fixture server, then run:
 APP_MODE=live npm start
 ```
 
-Use `localhost`, matching the registered callback, and open **APS connection** to sign in and request projects. Missing access produces an error and never substitutes synthetic evidence. Live mode currently offers project discovery only. Local photograph review is independent of APS and unavailable in live mode. [APS verification](docs/APS-VERIFICATION.md) and [model-access dependencies](docs/MODEL-ACCESS.md) describe the integration boundaries and required permissions.
+Use `localhost`, matching the registered callback, and open **APS connection** to sign in and request projects. Missing access produces an error and never substitutes synthetic evidence. In **Model Data & Metrics → Private imported property extracts → Sources & imports**, browse authorized projects, folders, files, exact versions and processed 3D viewables, then extract and import their properties using a server-held receipt. This adapter is covered by mocked upstream tests; live customer model access has not been verified. Native Autodesk model links are shown only when supplied by APS. Embedded Viewer and unattended extraction remain dependencies. Local photograph review is independent of APS and unavailable in live mode; the private model-data library works in either mode. [APS verification](docs/APS-VERIFICATION.md) and [model-access dependencies](docs/MODEL-ACCESS.md) describe the integration boundaries and required permissions.
 
 ### Validation
 
@@ -91,6 +92,8 @@ Use `localhost`, matching the registered callback, and open **APS connection** t
 npm test
 npm run build
 ```
+
+Saved local model-data profiles can also run without a browser using `npm run model-data:process -- --data-dir data --dataset-id <id> --profile-id <id>`; see [CLI usage and publication gates](docs/model-data-metrics/IMPLEMENTED.md#run-saved-local-profiles-without-a-browser).
 
 Focused tests cover immutable revisions and snapshots, relationships, date precision, comparable units, unknown values, duplicate prevention, source integrity, offline receipts and external-write boundaries. The [optional GitHub Actions template](docs/ci/README.md) provides the same checks plus demo setup; copying this sample does not enable that workflow automatically.
 
@@ -106,7 +109,7 @@ A shared writable deployment needs durable database/media storage, authenticated
 - **Demo setup refuses a directory:** select a new empty directory and pass the same `--data-dir` to setup and run; do not erase working evidence to reset the demo.
 - **Missing or changed evidence:** restore the original source from a backup. Source hashes are checked before review/export; historical packets retain their embedded bytes.
 - **Pending device capture:** keep the original file until an explicit server receipt is confirmed. Device storage can be lost through browser cleanup. The queue supports already-loaded assignments; no cold offline application shell or native background sync is provided.
-- **No live models or external record:** obtain the documented model/viewable access, destination permissions and evidence-attachment handling first. Local drafts and manually reported references are not verified API receipts; external submission remains disabled.
+- **No live models or external record:** property extraction requires an authorized signed-in user, permitted exact model version and processed 3D derivative. Embedded viewing additionally needs the qualified token-preserving asset proxy. External records require destination permissions and evidence-attachment handling first. Local drafts and manually reported references are not verified API receipts; external submission remains disabled.
 
 This is a single-user prototype. It does not establish enterprise identity, reviewer authority, inspection certification, automatic registration, automatic installed quantities or recognition accuracy. Review counts never become installation quantities. SQLite append-only triggers preserve application history but are not a tamper-proof ledger against a filesystem administrator. Original source material, prior product labels in fixed snapshots, compatibility identifiers and actual Autodesk ReCap references remain preserved for provenance.
 

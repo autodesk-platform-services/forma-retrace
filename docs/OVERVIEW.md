@@ -12,7 +12,7 @@ The new **Model Data & Metrics** workspace imports versioned property extracts, 
 
 ## Using the application
 
-The [public synthetic demonstration](https://forma-retrace.vercel.app) presents a saved, **read-only** example. The renamed host and decision-queue routing were corrected and verified on October 29, 2026; [the deployment checks](DEMO-HOST-VALIDATION.json) record successful bootstrap, queue, media and fixed-packet reads with write/private-workspace guards preserved. Visitor photograph uploads, review edits, APS sign-in and external submissions are disabled. Use the reproducible local demonstration below for editable workflows. The hosted demo remains connected to the source demonstration repository; importing this APS repository does not create a separate Vercel deployment.
+The [public synthetic demonstration](https://forma-retrace.vercel.app) presents a saved, **read-only** example. The renamed host and decision-queue routing were corrected and verified on October 29, 2026; [the deployment checks](DEMO-HOST-VALIDATION.json) record successful bootstrap, queue, media and fixed-packet reads with write/private-workspace guards preserved. Visitor photograph uploads, review edits, APS sign-in and external submissions are disabled. Use the [saved local demonstration](DEMO.md) for editable workflows. The hosted demo remains connected to the source demonstration repository; importing this APS repository does not create a separate Vercel deployment.
 
 For a complete saved example, follow [the acceptance walkthrough](ACCEPTANCE-WALKTHROUGH.md) and [the broader workflow walkthrough](development/BROADER-STATUS.md). The main sequence is:
 

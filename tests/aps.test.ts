@@ -52,7 +52,7 @@ test('missing credentials disable login; invalid hub IDs and callback URLs are r
   const aps = createAps({ ...options, clientSecret: '' });
   assert.equal(aps.status().configured, false);
   assert.throws(() => aps.login(), errorStatus(503));
-  assert.throws(() => createAps({ ...options, hubId: '../../other-hub' }), errorStatus(500));
+  assert.throws(() => createAps({ ...options, hubId: '../../other-hub' }), errorStatus(400));
   assert.throws(() => createAps({ ...options, callback: 'http://public.example/' }), errorStatus(500));
   assert.throws(() => createAps({ ...options, callback: `${CALLBACK}?code=bad` }), errorStatus(500));
 });

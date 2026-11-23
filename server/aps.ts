@@ -57,15 +57,22 @@ function equalState(left: string, right: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+/** Validate local configuration without echoing the supplied value or reading APS. */
+export function normalizeApsHubId(hubId?: string): string {
+  const suppliedHubId = (hubId ?? '').trim();
+  const rawHubId = suppliedHubId.replace(/^b\./, '');
+  if (suppliedHubId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawHubId)) {
+    throw new ApsError(400, 'Invalid APS_HUB_ID. Set it in .env to your project-bearing Forma/ACC data hub UUID, optionally prefixed with b. Example format only: b.00000000-0000-0000-0000-000000000000. Use the data hub/account ID rather than a project ID, file URL or Developer Hub/application ID. Leave APS_HUB_ID blank for local fixture mode. See docs/DEVELOPMENT.md#optional-aps-connection.');
+  }
+  return rawHubId;
+}
+
 /** A server-only, per-browser-session APS adapter. Never serialize its internal maps. */
 export function createAps(options: ApsOptions) {
   const now = options.now ?? Date.now;
   const fetchImpl = options.fetchImpl ?? fetch;
   const callbackUrl = options.callback ?? 'http://localhost:8080/';
-  const rawHubId = (options.hubId ?? '').replace(/^b\./, '');
-  if (rawHubId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawHubId)) {
-    throw new ApsError(500, 'APS_HUB_ID must be a Forma hub UUID, optionally prefixed with b.');
-  }
+  const rawHubId = normalizeApsHubId(options.hubId);
   const dataHubId = rawHubId ? `b.${rawHubId}` : '';
   const projectsPath = `/project/v1/hubs/${dataHubId}/projects`;
   const pending = new Map<string, number>();

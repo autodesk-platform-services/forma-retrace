@@ -10,7 +10,7 @@
     "dev": "node --watch server/index.ts",
     "start": "node server/index.ts",
     "build": "tsc --noEmit && vite build",
-    "test": "node --test tests/*.test.ts",
+    "test": "node scripts/test.ts",
     "web:dev": "vite --host 127.0.0.1",
     "demo:setup": "node scripts/demo-setup.ts",
     "demo": "node scripts/demo.ts",

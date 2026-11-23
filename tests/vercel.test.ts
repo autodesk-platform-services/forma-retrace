@@ -115,5 +115,5 @@ test('separate public function instances expose identical saved snapshots withou
 
 test('public deployment cannot accidentally receive APS credentials or live mode',()=>{
   const deployment={kind:'public_demo',read_only:true,label:'Public synthetic demo',persistence:'fixed_snapshot',allowedOrigins:[`https://${host}`]} as const;
-  for(const env of [{APP_MODE:'live'},{APS_CLIENT_ID:'credential'},{APS_CLIENT_SECRET:'credential'},{APS_HUB_ID:'real-hub'}])assert.throws(()=>createApp(loadConfig(env),{deployment:{...deployment,allowedOrigins:[...deployment.allowedOrigins]}}),/cannot use live mode or APS/);
+  for(const env of [{APP_MODE:'live'},{APS_CLIENT_ID:'credential'},{APS_CLIENT_SECRET:'credential'},{APS_HUB_ID:'00000000-0000-0000-0000-000000000000'}])assert.throws(()=>createApp(loadConfig(env),{deployment:{...deployment,allowedOrigins:[...deployment.allowedOrigins]}}),/cannot use live mode or APS/);
 });

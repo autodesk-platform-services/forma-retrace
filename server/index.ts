@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStore } from './domain.ts';
-import { createAps } from './aps.ts';
+import { createAps, normalizeApsHubId } from './aps.ts';
 import { createReviewStore } from './review.ts';
 import { createWorkflows } from './workflows.ts';
 import { displayMedia } from './media-render.ts';
@@ -24,7 +24,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT must be a valid port.');
   return { mode: mode as 'fixture'|'live', port, dataDir: resolve(env.DATA_DIR || resolve(ROOT,'data')),
     clientId: env.APS_CLIENT_ID || '', clientSecret: env.APS_CLIENT_SECRET || '',
-    callback: env.APS_CALLBACK_URL || 'http://localhost:8080/', hubId: env.APS_HUB_ID || '' };
+    callback: env.APS_CALLBACK_URL || 'http://localhost:8080/', hubId: normalizeApsHubId(env.APS_HUB_ID) };
 }
 type Config = ReturnType<typeof loadConfig>;
 type LocalSession = { csrf: string; expires: number };
@@ -49,9 +49,9 @@ export function createApp(config:Config, deps: {store?:any; aps?:any; deployment
   const publicDemo=deps.deployment?.kind==='public_demo';
   if(publicDemo && (config.mode!=='fixture' || config.clientId || config.clientSecret || config.hubId || deps.aps)) throw new Error('Public synthetic deployments cannot use live mode or APS credentials/adapters.');
   const deployment=publicDemo?{kind:'public_demo',read_only:true,label:'Public synthetic demo',persistence:'fixed_snapshot'}:null;
+  const aps=deps.aps || createAps({mode:config.mode,clientId:config.clientId,clientSecret:config.clientSecret,callback:config.callback,hubId:config.hubId});
   mkdirSync(config.dataDir,{recursive:true,mode:0o700});
   const store=deps.store || createStore({dbPath:resolve(config.dataDir,`${config.mode}.sqlite`),mediaDir:resolve(ROOT,'server/media'),mode:config.mode});
-  const aps=deps.aps || createAps({mode:config.mode,clientId:config.clientId,clientSecret:config.clientSecret,callback:config.callback,hubId:config.hubId});
   const localSessions=new Map<string,LocalSession>();
   // Lazy creation keeps live mode entirely separate from local/synthetic sources.
   const reviewStores=new Map<string,ReturnType<typeof createReviewStore>>();
@@ -331,8 +331,13 @@ export function createApp(config:Config, deps: {store?:any; aps?:any; deployment
   return {server,store,aps,close:()=>{if(closed)return;closed=true;server.close();for(const review of reviewStores.values())review.close();for(const models of modelDataStores.values())models.close();store.close();localSessions.clear();}};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
-  const envFile=resolve(ROOT,'.env'); if(existsSync(envFile)) process.loadEnvFile(envFile);
-  const config=loadConfig();const app=createApp(config);
-  app.server.listen(config.port,'127.0.0.1',()=>console.log(`Forma ReTrace · ${config.mode} mode · http://localhost:${config.port}`));
-  for(const signal of ['SIGINT','SIGTERM']) process.on(signal,()=>{app.close();process.exit(0);});
+  try {
+    const envFile=resolve(ROOT,'.env'); if(existsSync(envFile)) process.loadEnvFile(envFile);
+    const config=loadConfig();const app=createApp(config);
+    app.server.listen(config.port,'127.0.0.1',()=>console.log(`Forma ReTrace · ${config.mode} mode · http://localhost:${config.port}`));
+    for(const signal of ['SIGINT','SIGTERM']) process.on(signal,()=>{app.close();process.exit(0);});
+  } catch(error) {
+    console.error(`Forma ReTrace could not start: ${(error as Error).message}`);
+    process.exitCode=1;
+  }
 }

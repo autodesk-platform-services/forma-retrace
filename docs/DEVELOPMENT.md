@@ -13,12 +13,14 @@ Setup, optional integrations, validation and troubleshooting for the local Forma
 ```sh
 git clone https://github.com/autodesk-platform-services/forma-retrace.git
 cd forma-retrace
-npm ci --cache .npm-cache
+npm ci
 npm run build
 npm start
 ```
 
 Open [http://localhost:8080/](http://localhost:8080/). The server binds to loopback only. On macOS, `Start Forma ReTrace.command` performs dependency installation when needed, builds the application and starts the server; keep its terminal open while using the tool.
+
+The macOS launcher uses the optional `--cache .npm-cache` argument to choose npm's download-cache directory. The standard installation command is `npm ci`.
 
 `npm start` defaults to `fixture` mode with an initially unreviewed synthetic workspace. Saved reviews, original uploads and fixed packets persist under `data/`. Back up the complete directory. Local reviewer identities are self-asserted, and local photographs are not uploaded to Autodesk.
 
@@ -48,6 +50,15 @@ Open [http://localhost:8083/](http://localhost:8083/). This records a synthetic 
 
 Copy `.env.example` to a private `.env` and supply your own APS client ID, secret and project-bearing hub. Credentials and OAuth tokens stay on the Node server; do not commit `.env`, sessions or uploaded evidence.
 
+`APS_HUB_ID` must identify the **project-bearing Forma/ACC data hub (account)**. It is not the Developer Hub used to register an application, an app/client ID, a project ID, or a project/file URL. Use the hub's UUID in `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` hexadecimal form, optionally prefixed with lowercase `b.`:
+
+```dotenv
+# Format example only: replace with your authorized data hub's actual ID.
+APS_HUB_ID=b.00000000-0000-0000-0000-000000000000
+```
+
+The unprefixed UUID is also accepted; the application uses its `b.`-prefixed Data Management representation. Leave `APS_HUB_ID` blank for the default fixture workflow. The official [GET hubs reference](https://aps.autodesk.com/en/docs/data/v2/reference/http/hubs-GET/) describes accessible data hubs and the `b.` conversion. A correctly formatted UUID does not establish that the hub exists, that it contains the intended projects, or that the signed-in user/application has access.
+
 Stop the fixture server, then run:
 
 ```sh
@@ -62,6 +73,14 @@ Use `localhost`, matching the registered callback, and open **APS connection** t
 npm test
 npm run build
 ```
+
+`npm test` uses Node.js to enumerate test files and passes their explicit paths to the Node test runner; test discovery does not depend on shell wildcard expansion. Additional runner options are forwarded, for example:
+
+```sh
+npm test -- --test-name-pattern=normalization
+```
+
+Native Windows OS execution has not been verified here.
 
 Saved local model-data profiles can also run without a browser using `npm run model-data:process -- --data-dir data --dataset-id <id> --profile-id <id>`; see [CLI usage and publication gates](model-data-metrics/IMPLEMENTED.md#run-saved-local-profiles-without-a-browser).
 

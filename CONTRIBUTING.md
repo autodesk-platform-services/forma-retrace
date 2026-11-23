@@ -4,7 +4,7 @@ Use [GitHub Issues](https://github.com/autodesk-platform-services/forma-retrace/
 
 ## Develop and validate
 
-Follow the [development guide](docs/DEVELOPMENT.md) to install and run the application. Create a branch for your change and run the checks relevant to it. Application changes should pass:
+Follow the [anonymous demo guide](docs/DEMO-BRANCH.md) to install and run this branch. Create a branch for your change and run the checks relevant to it. Application changes should pass:
 
 ```sh
 npm test
@@ -23,4 +23,4 @@ For documentation-only changes, check relative links, example commands and Markd
 
 ## Submit a pull request
 
-Open a pull request against `main` describing the problem, resulting behavior and validation performed. Link a relevant issue when available and include screenshots for visible interface changes. Preserve the [MIT license](LICENSE), [branding notices](NOTICE.md) and ignore protections.
+Open a pull request against **`demo`** for anonymous-demo changes, describing the problem, resulting behavior and validation performed. **Never merge `demo` into `main`.** Authenticated/private application changes belong on [main](https://github.com/autodesk-platform-services/forma-retrace/tree/main) and follow its contribution guide. Link a relevant issue when available and include screenshots for visible interface changes. Preserve the [MIT license](LICENSE), [branding notices](NOTICE.md) and ignore protections.

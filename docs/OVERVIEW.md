@@ -1,5 +1,7 @@
 # Features and workflows
 
+> **Demo branch:** `npm start`, `npm run dev` and `npm run demo` serve anonymous, synthetic, read-only data; they do not load `.env` or enable APS access/private imports. Editable and APS setup instructions below describe [`main`](https://github.com/autodesk-platform-services/forma-retrace/tree/main). Use the [demo branch guide](DEMO-BRANCH.md) for this branch.
+
 Forma ReTrace is a human-reviewed construction evidence sample built with React, TypeScript, Node.js and SQLite. It connects dated photographs and other capture evidence to a defined trade package, location and optional model elements, preserving source references, reviewer findings and later corrections.
 
 The sample includes a weekly decision queue, BIM-optional scope dossiers, individual element findings and annotations, planned field capture assignments, a persistent device capture queue, manual quantity reconciliation, local Issue/RFI drafts, lookahead and handover checklists, and fixed HTML/JSON evidence packets. A bounded research workbench records experimental proposals and reviewer corrections; it does not include a production object detector or validated automatic measurement.

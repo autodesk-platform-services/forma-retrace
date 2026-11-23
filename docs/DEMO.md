@@ -1,5 +1,7 @@
 # Reproduce the saved synthetic environment
 
+> **Demo branch:** `npm start`, `npm run dev` and `npm run demo` serve anonymous, synthetic, read-only data; they do not load `.env` or enable APS access/private imports. Editable and APS setup instructions below describe [`main`](https://github.com/autodesk-platform-services/forma-retrace/tree/main). Use the [demo branch guide](DEMO-BRANCH.md) for this branch.
+
 This repository includes the completed human-reviewed acceptance example for Northbank Research Center, Level 02, Ductwork / East wing supply air, model `fixture-model-v7`. Every source is synthetic. The seed retains the saved identifiers and timestamps so [the acceptance walkthrough](ACCEPTANCE-WALKTHROUGH.md) and its exported packets refer to the same records after a fresh installation.
 
 Use Node.js 24.19.0 or later:

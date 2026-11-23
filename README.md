@@ -7,39 +7,37 @@
 
 ## Objective
 
-Forma ReTrace helps teams review dated site evidence against construction scope and turn versioned model data into reusable datasets. It connects sources, reviewer findings and corrections, supporting classification, rule-based model quantities, follow-up work and fixed reports.
+Forma ReTrace helps teams review construction evidence and prepare traceable model-data results. This `demo` branch provides an **anonymous, synthetic, read-only** example with saved findings, review history and fixed reports.
 
 ## Demo
 
-Explore the [Forma ReTrace Product Tour](https://product-tours.autodesk.com/psl/a3190wzs) for a guided introduction.
+Explore the [Forma ReTrace Product Tour](https://product-tours.autodesk.com/psl/a3190wzs).
 
-Try the [live synthetic demo](https://forma-retrace.vercel.app), which is read-only. Use the local application below to edit reviews and import data.
+The [existing hosted demo](https://forma-retrace.vercel.app) is separate; creating this branch does not change its Vercel project or source repository.
 
 ## Quick Getting Started
 
 Requires Git, Node.js **24.19 or later**, and **npm 11**.
 
 ```sh
-git clone https://github.com/autodesk-platform-services/forma-retrace.git
+git clone --branch demo https://github.com/autodesk-platform-services/forma-retrace.git
 cd forma-retrace
 npm ci
 npm run build
 npm start
 ```
 
-Open [http://localhost:8080/](http://localhost:8080/). The default synthetic workspace requires no APS credentials. To restore a populated local example, follow the [saved demo setup](docs/DEMO.md).
+Open [http://localhost:8080/](http://localhost:8080/). No setup command, `.env`, APS credentials or sign-in is required. Visitors can inspect saved records; uploads and edits are blocked. `npm run dev` and `npm run demo` use the same anonymous environment.
 
 ## Documentation
 
+- [Demo branch, deployment and provenance](docs/DEMO-BRANCH.md)
 - [Features and workflows](docs/OVERVIEW.md)
-- [Development, APS setup and troubleshooting](docs/DEVELOPMENT.md)
-- [Model Data & Metrics walkthrough](docs/model-data-metrics/IMPLEMENTED.md)
-- [Vercel deployment](docs/VERCEL.md)
-- [Roadmap and remaining dependencies](docs/BACKLOG.md)
+- [Model Data & Metrics example](docs/model-data-metrics/IMPLEMENTED.md)
 
 ## Contribution Guidelines
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development checks, pull requests and reporting issues.
+Keep demo-only changes on `demo`; **never merge them into `main`**. Use [the main branch](https://github.com/autodesk-platform-services/forma-retrace/tree/main) for authenticated/private application work. See [CONTRIBUTING.md](CONTRIBUTING.md) for checks and reporting issues.
 
 ## License
 

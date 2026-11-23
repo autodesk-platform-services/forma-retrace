@@ -138,8 +138,12 @@ export function createApp(config:Config, deps: {store?:any; aps?:any; deployment
     const send=(value:any,status=200)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(value));};
     try {
       const host=req.headers.host || '';
-      if(publicDemo ? !deps.deployment!.allowedOrigins.includes(`https://${host.toLowerCase()}`) : !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)) fail(403,publicDemo?'Invalid public demo host.':'Invalid local host.');
-      const origin=`${publicDemo?'https':'http'}://${publicDemo?host.toLowerCase():host}`;
+      const loopbackHost=/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host);
+      const publicOrigin=`https://${host.toLowerCase()}`,localOrigin=`http://${host.toLowerCase()}`;
+      // HTTP is permitted only for an explicitly allowlisted loopback demo listener.
+      // Hosted demos still require their exact configured HTTPS origin.
+      const origin=publicDemo?(deps.deployment!.allowedOrigins.includes(publicOrigin)?publicOrigin:loopbackHost&&deps.deployment!.allowedOrigins.includes(localOrigin)?localOrigin:null):loopbackHost?`http://${host}`:null;
+      if(!origin) fail(403,publicDemo?'Invalid public demo host.':'Invalid local host.');
       if(req.headers.origin && req.headers.origin!==origin) fail(403,'Cross-origin requests are not allowed.');
       if(req.headers['sec-fetch-site']==='cross-site' && !req.url?.startsWith('/?')) fail(403,'Cross-site requests are not allowed.');
       const url=new URL(req.url || '/',origin), path=url.pathname;

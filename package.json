@@ -7,13 +7,13 @@
     "node": ">=24.19.0"
   },
   "scripts": {
-    "dev": "node --watch server/index.ts",
-    "start": "node server/index.ts",
+    "dev": "node --watch scripts/anonymous-demo.ts",
+    "start": "node scripts/anonymous-demo.ts",
     "build": "tsc --noEmit && vite build",
     "test": "node scripts/test.ts",
     "web:dev": "vite --host 127.0.0.1",
     "demo:setup": "node scripts/demo-setup.ts",
-    "demo": "node scripts/demo.ts",
+    "demo": "node scripts/anonymous-demo.ts",
     "demo:broader": "node scripts/broader-demo.ts",
     "model-data:process": "node scripts/model-data-process.ts"
   },

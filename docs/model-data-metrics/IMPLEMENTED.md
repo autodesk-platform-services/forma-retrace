@@ -1,5 +1,7 @@
 # Model Data & Metrics — implemented increment
 
+> **Demo branch:** `npm start`, `npm run dev` and `npm run demo` serve anonymous, synthetic, read-only data; they do not load `.env` or enable APS access/private imports. Editable and APS setup instructions below describe [`main`](https://github.com/autodesk-platform-services/forma-retrace/tree/main). Use the [demo branch guide](../DEMO-BRANCH.md) for this branch.
+
 Delivery date: November 4, 2026. Application version: **0.4.0**. This page describes working application behavior, not completion of the full production requirements.
 
 ## What changed in the application

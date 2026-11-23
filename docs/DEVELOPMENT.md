@@ -1,5 +1,7 @@
 # Development guide
 
+> **Demo branch:** `npm start`, `npm run dev` and `npm run demo` serve anonymous, synthetic, read-only data; they do not load `.env` or enable APS access/private imports. Editable and APS setup instructions below describe [`main`](https://github.com/autodesk-platform-services/forma-retrace/tree/main). Use the [demo branch guide](DEMO-BRANCH.md) for this branch.
+
 Setup, optional integrations, validation and troubleshooting for the local Forma ReTrace sample. For the Product Tour and minimal setup, see the [repository README](../README.md). For supported workflows, see [Features and workflows](OVERVIEW.md).
 
 ## Prerequisites
